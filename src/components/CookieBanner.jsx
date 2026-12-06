@@ -1,12 +1,13 @@
 import { useEffect, useState } from "react";
-import { getConsent, setConsent, trackingConfigured } from "../analytics";
+import { getConsent, needsConsent, setConsent, trackingConfigured } from "../analytics";
 
-// Asks once for consent before any tracking loads. Hidden while no tracking IDs are set.
+// Asks visitors in Europe once for consent before any tracking loads.
+// Not shown elsewhere, or while no tracking IDs are set.
 export default function CookieBanner() {
   const [open, setOpen] = useState(false);
 
   useEffect(() => {
-    if (trackingConfigured() && !getConsent()) {
+    if (trackingConfigured() && !getConsent() && needsConsent()) {
       const t = setTimeout(() => setOpen(true), 800);
       return () => clearTimeout(t);
     }

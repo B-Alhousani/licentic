@@ -2,7 +2,7 @@ import { useEffect } from "react";
 import Navigation from "../components/Navigation";
 import Footer from "../components/Footer";
 import { CONTACT_EMAIL } from "../siteLinks";
-import { GA4_ID, CLARITY_ID, getConsent, resetConsent } from "../analytics";
+import { GA4_ID, CLARITY_ID, analyticsActive, changeConsent } from "../analytics";
 import "./KnowledgeHub.css";
 
 const UPDATED = "6 December 2026";
@@ -12,8 +12,8 @@ export default function CookiePolicy() {
     document.title = "Cookie Policy | Licentic";
   }, []);
 
-  const consent = getConsent();
-  const status = consent === "accepted" ? "You have accepted analytics cookies." : consent === "declined" ? "You have declined analytics cookies." : "You have not made a choice yet.";
+  const active = analyticsActive();
+  const status = active ? "Analytics cookies are currently on for you." : "Analytics cookies are currently off for you.";
 
   return (
     <div id="app" className="app">
@@ -35,8 +35,10 @@ export default function CookiePolicy() {
             <p>
               We use analytics cookies only to understand how visitors find and use licentic.com, for example which
               pages are read and where visitors come from, so we can improve the site. We do not use advertising
-              cookies, and we do not sell any data. Analytics cookies are set only after you click Accept on the
-              cookie banner.
+              cookies, and we do not sell any data. Visitors in the European Union, the European Economic Area,
+              the United Kingdom and Switzerland are asked first, and analytics cookies are set only after they
+              click Accept. For visitors elsewhere, analytics cookies are set when they visit, and they can be
+              turned off at any time below.
             </p>
 
             <h2>Cookies we may set</h2>
@@ -73,8 +75,12 @@ export default function CookiePolicy() {
             </div>
 
             <h2>Your choice</h2>
-            <p>{status} You can change your choice at any time, and you can also block or delete cookies in your browser settings.</p>
-            <button type="button" className="hero-cta-secondary legal-btn" onClick={resetConsent}>Change Cookie Settings</button>
+            <p>{status} You can change this at any time, and you can also block or delete cookies in your browser settings.</p>
+            {active ? (
+              <button type="button" className="hero-cta-secondary legal-btn" onClick={() => changeConsent("declined")}>Turn Off Analytics Cookies</button>
+            ) : (
+              <button type="button" className="hero-cta-secondary legal-btn" onClick={() => changeConsent("accepted")}>Allow Analytics Cookies</button>
+            )}
 
             <h2>Contact</h2>
             <p>

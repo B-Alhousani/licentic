@@ -1,7 +1,9 @@
 // Visitor tracking for licentic.com.
 // Paste the IDs below once the accounts exist. An empty ID means that tool is off.
-// Nothing loads until a visitor clicks "Accept" on the cookie banner,
-// and tracking only runs on the live site (never on the preview site or localhost).
+// Visitors in Europe (EU/EEA, UK, Switzerland) are asked first with the cookie banner,
+// and nothing loads until they click "Accept". Visitors elsewhere are tracked without a banner
+// and can turn it off on the Cookie Policy page.
+// Tracking only runs on the live site (never on the preview site or localhost).
 
 // Google Analytics 4: Admin > Data streams > Web > Measurement ID (looks like G-XXXXXXXXXX)
 export const GA4_ID = "G-64PETWW4J8";
@@ -16,6 +18,20 @@ export const GOOGLE_SITE_VERIFICATION = "gjKXcFAMDCdz5Q7SrbObd0wuDApGHhpXFPxztJV
 const LIVE_HOSTS = ["licentic.com", "www.licentic.com"];
 const BOOKING_HOST = "bookings.cloud.microsoft";
 const CONSENT_KEY = "licentic-cookie-consent"; // "accepted" or "declined"
+
+// Does this visitor need to be asked first? Decided by the device's time zone,
+// which needs no server and no extra request. All European time zones count
+// (a few non EU ones included, to be safe). If the time zone can't be read, we ask.
+const CONSENT_TIME_ZONES = /^(Europe\/|Atlantic\/(Azores|Madeira|Canary|Faroe|Reykjavik)|Arctic\/Longyearbyen|Africa\/Ceuta)/;
+export function needsConsent() {
+  try {
+    const tz = Intl.DateTimeFormat().resolvedOptions().timeZone;
+    if (!tz) return true;
+    return CONSENT_TIME_ZONES.test(tz);
+  } catch {
+    return true;
+  }
+}
 
 export const isLiveSite = () => typeof window !== "undefined" && LIVE_HOSTS.includes(window.location.hostname);
 export const trackingConfigured = () => Boolean(GA4_ID || CLARITY_ID);
@@ -38,14 +54,33 @@ export function setConsent(value) {
   window.dispatchEvent(new Event("licentic-consent"));
 }
 
-// Used by the "Change cookie settings" button on the Cookie Policy page.
-export function resetConsent() {
+// Used by the buttons on the Cookie Policy page. "declined" also removes any analytics cookies.
+export function changeConsent(value) {
   try {
-    window.localStorage.removeItem(CONSENT_KEY);
+    window.localStorage.setItem(CONSENT_KEY, value);
   } catch {
     /* ignore */
   }
+  if (value === "declined") {
+    const host = window.location.hostname.replace(/^www\./, "");
+    document.cookie.split(";").forEach((c) => {
+      const name = c.split("=")[0].trim();
+      if (/^(_ga|_gid|_gat|_clck|_clsk|CLID|MUID)/.test(name)) {
+        [host, "." + host, ""].forEach((d) => {
+          document.cookie = `${name}=; expires=Thu, 01 Jan 1970 00:00:00 GMT; path=/${d ? "; domain=" + d : ""}`;
+        });
+      }
+    });
+  }
   window.location.reload();
+}
+
+// Is analytics on for this visitor right now?
+export function analyticsActive() {
+  const c = getConsent();
+  if (c === "accepted") return true;
+  if (c === "declined") return false;
+  return !needsConsent();
 }
 
 // Sends a named event (a "goal") to the tools that are running.
@@ -100,7 +135,8 @@ function startTracking() {
   );
 }
 
-// Called once when the site loads: resumes tracking for returning visitors who accepted.
+// Called once when the site loads: tracks visitors who accepted, and visitors outside Europe
+// who have not turned it off.
 export function initAnalytics() {
-  if (getConsent() === "accepted") startTracking();
+  if (analyticsActive()) startTracking();
 }
