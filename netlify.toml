@@ -5,6 +5,12 @@
 [build.environment]
   NODE_VERSION = "20"
 
+# Renamed Knowledge Hub pages (permanent, so search engines follow)
+[[redirects]]
+  from = "/knowledge-hub/workday-fse-case-study"
+  to = "/knowledge-hub/workday-fse-licensing"
+  status = 301
+
 [[redirects]]
   from = "/*"
   to = "/index.html"

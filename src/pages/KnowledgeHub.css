@@ -255,3 +255,8 @@
     border-radius: 8px;
   }
 }
+
+/* FAQ under a Knowledge Hub article */
+.kh-faq {
+  margin-top: 80px;
+}

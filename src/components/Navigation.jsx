@@ -1,5 +1,7 @@
 import React, { useEffect, useRef, useState } from "react";
 import "./Navigation.css";
+import workstreams from "../pages/workstreamsData";
+import { scrollToContact } from "../siteLinks";
 import licenticLogo from "../assets/Licentic Logo PNG s (2).png";
 
 export default function Navigation({ ids }) {
@@ -99,23 +101,27 @@ export default function Navigation({ ids }) {
               onMouseEnter={() => setShowDropdown(true)}
               onMouseLeave={() => setShowDropdown(false)}
             >
-              <button className="nav-link">
-                Services
+              <button
+                className={`nav-link ${window.location.pathname.startsWith("/workstreams") ? "active" : ""}`}
+                onClick={() => { window.location.href = "/workstreams"; }}
+              >
+                Workstreams
                 <svg width="12" height="12" viewBox="0 0 12 12" fill="currentColor" style={{ marginLeft: '4px' }}>
                   <path d="M6 8L2 4h8L6 8z" />
                 </svg>
               </button>
               {showDropdown && (
-                <div className="dropdown-menu">
-                  <button onClick={() => scrollToSection("services")} className="dropdown-item">
-                    Software License Optimization
-                  </button>
-                  <button onClick={() => scrollToSection("services")} className="dropdown-item">
-                    Enterprise Agreement Negotiation
-                  </button>
-                  <button onClick={() => scrollToSection("services")} className="dropdown-item">
-                    IT Budget Review
-                  </button>
+                <div className="dropdown-menu ws-menu">
+                  {workstreams.map((w) => (
+                    <a key={w.id} href={`/workstreams/${w.slug}`} className="dropdown-item ws-menu-item" style={{ "--ws": w.color }}>
+                      <span className="ws-menu-num">{w.number}</span>
+                      <span className="ws-menu-text">
+                        <span className="ws-menu-name">{w.name}</span>
+                        <span className="ws-menu-short">{w.short}</span>
+                      </span>
+                    </a>
+                  ))}
+                  <a href="/workstreams" className="ws-menu-all">See all workstreams <span className="link-arrow" aria-hidden="true">&rarr;</span></a>
                 </div>
               )}
             </li>
@@ -155,10 +161,10 @@ export default function Navigation({ ids }) {
             </li>
             <li className="nav-item">
               <button
-                onClick={() => window.location.href = 'mailto:contact@licentic.com'}
+                onClick={() => { setMobileMenuOpen(false); scrollToContact(); }}
                 className="nav-cta-button"
               >
-                Contact us
+                Contact Us
               </button>
             </li>
           </ul>

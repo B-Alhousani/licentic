@@ -11,7 +11,7 @@ const CoreValues = () => {
                     <line x1="9" y1="21" x2="9" y2="9" />
                 </svg>
             ),
-            title: "INTEGRITY FIRST",
+            title: "Integrity First",
             description: "Unbiased, neutral guidance. We advocate for fair sustainable outcomes whether you are buying, selling, or managing software."
         },
         {
@@ -21,7 +21,7 @@ const CoreValues = () => {
                     <path d="M2 21c0-3 1.85-5.36 5.08-6C9.5 14.52 12 13 13 12" />
                 </svg>
             ),
-            title: "SUSTAINABLE IT = SUSTAINABLE BUSINESS",
+            title: "Sustainable IT = Sustainable Business",
             description: "Lower spend leads to lower footprint. Efficiency isn't just cost saving, it's aligned with ESG and future proof."
         },
         {
@@ -33,7 +33,7 @@ const CoreValues = () => {
                     <path d="M16 3.13a4 4 0 0 1 0 7.75" />
                 </svg>
             ),
-            title: "CLIENT CENTRIC",
+            title: "Client Centric",
             description: "We translate license ambiguity into executable strategy for CFOs, Procurement leaders, Audit Executives and CIOs."
         }
     ];

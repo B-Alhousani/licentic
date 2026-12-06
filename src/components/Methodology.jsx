@@ -125,7 +125,7 @@ const Methodology = () => {
                     style={{ marginTop: '7rem' }}
                 >
                     <motion.h2 className="methodology-title" variants={itemVariants}>
-                        Your software bill, <span className="highlight-text">recalculated</span>
+                        Your Software Bill, <span className="highlight-text">Recalculated</span>
                     </motion.h2>
 
                     <motion.div className="equation-container" variants={itemVariants}>

@@ -7,23 +7,59 @@ import Services from "./components/Services";
 import CoreValues from "./components/CoreValues";
 import Differentiators from "./components/Differentiators";
 import Footer from "./components/Footer";
-import ParticleBackground from "./components/ParticleBackground";
+import LiquidBackground from "./components/LiquidBackground";
+import useReveal from "./hooks/useReveal";
 import KnowledgeHub from "./pages/KnowledgeHub";
+import Workstreams from "./pages/Workstreams";
+import NotFound from "./pages/NotFound";
+import CookiePolicy from "./pages/CookiePolicy";
+import CookieBanner from "./components/CookieBanner";
+import { initAnalytics } from "./analytics";
+import WorkstreamPage from "./pages/WorkstreamPage";
+import workstreams from "./pages/workstreamsData";
 import KnowledgeHubArticle from "./pages/KnowledgeHubArticle";
 import knowledgeHubItems from "./pages/knowledgeHubItems";
 import "./App.css";
 
 // Simple page routing based on the URL path.
+// Visitor tracking resumes for returning visitors who accepted cookies (see src/analytics.js)
+initAnalytics();
+
 export default function App() {
+  return (
+    <>
+      <LiquidBackground />
+      <Page />
+      <CookieBanner />
+    </>
+  );
+}
+
+function Page() {
   const path = window.location.pathname.replace(/\/+$/, "") || "/";
+  if (path === "/workstreams") return <Workstreams />;
+  if (path === "/cookie-policy") return <CookiePolicy />;
+  if (path.startsWith("/workstreams/")) {
+    const slug = path.split("/")[2];
+    const w = workstreams.find((x) => x.slug === slug);
+    if (w) return <WorkstreamPage w={w} />;
+    return <NotFound />;
+  }
   if (path === "/knowledge-hub") return <KnowledgeHub />;
   if (path.startsWith("/knowledge-hub/")) {
     const slug = path.split("/")[2];
     const item = knowledgeHubItems.find((i) => i.slug === slug);
     if (item) return <KnowledgeHubArticle item={item} />;
-    return <KnowledgeHub />;
+    // Old addresses move to the current one
+    const moved = knowledgeHubItems.find((i) => (i.aliases || []).includes(slug));
+    if (moved) {
+      window.location.replace(`/knowledge-hub/${moved.slug}`);
+      return null;
+    }
+    return <NotFound />;
   }
-  return <HomePage />;
+  if (path === "/" || path === "/index.html") return <HomePage />;
+  return <NotFound />;
 }
 
 function HomePage() {
@@ -33,6 +69,9 @@ function HomePage() {
   );
   const containerRef = useRef(null);
   const [activeIndex, setActiveIndex] = useState(0);
+
+  // Soft fade and scale in for cards and headings as they scroll into view
+  useReveal(".market-drivers .section-title, .core-values .section-title, .differentiators .section-title, .driver-card, .value-card, .diff-card");
 
   const scrollToIndex = (index) => {
     const container = containerRef.current;
@@ -89,7 +128,6 @@ function HomePage() {
 
   return (
     <>
-      <ParticleBackground />
       <div id="app" className="app" ref={containerRef}>
         <section id={ids[0]}>
           <Navigation onNavigate={scrollToIndex} ids={ids} />

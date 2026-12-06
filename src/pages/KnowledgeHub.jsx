@@ -16,7 +16,7 @@ export default function KnowledgeHub() {
         <main className="kh">
           <div className="kh-container">
             <p className="kh-eyebrow">Knowledge Hub</p>
-            <h1 className="kh-title">Guides and tools for smarter software spend</h1>
+            <h1 className="kh-title">Guides and Tools for Smarter Software Spend</h1>
             <p className="kh-intro">
               Practical resources from the Licentic team to help you understand how software
               is licensed, counted and optimized.
@@ -30,7 +30,7 @@ export default function KnowledgeHub() {
                   <p className="kh-card-summary">{item.summary}</p>
                   <span className="kh-card-footer">
                     <span className="kh-updated">Updated {item.updated}</span>
-                    <span className="kh-open">Open &rarr;</span>
+                    <span className="kh-open">Open <span className="link-arrow" aria-hidden="true">&rarr;</span></span>
                   </span>
                 </a>
               ))}

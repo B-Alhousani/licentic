@@ -91,11 +91,11 @@ const Services = () => {
                 </svg>
             ),
             title: "Core IT Spend",
-            description: "We reclaim unused entitlements, while ensuring effective licensing.",
+            description: "We reclaim unused entitlements while keeping your licensing effective.",
             details: [
-                "Right-sizing",
-                "consumption signals",
-                "Waste elimination"
+                "Right-Sizing",
+                "Consumption Signals",
+                "Waste Elimination"
 
             ]
         },
@@ -110,11 +110,11 @@ const Services = () => {
                     <polyline points="10 9 9 9 8 9" />
                 </svg>
             ),
-            title: "Elevate With Power",
-            description: "With Governance-by-design leverage, you get the most favorable terms on renewals.",
+            title: "Negotiate From Strength",
+            description: "Governance by design gives you the leverage to secure the most favorable terms at renewal.",
             details: [
-                "Contract rationalization",
-                "usage-paired spend",
+                "Contract Rationalization",
+                "Usage-Paired Spend",
                 "Optimization as a Service"
             ]
         },
@@ -130,15 +130,16 @@ const Services = () => {
             title: "Maximize IT Investments",
             description: "We maximize the ROI of IT investments and align spending with sustainable growth.",
             details: [
-                "ERP fund Chargeback",
-                "AI ROI preparedness",
-                "Staff augmentation"
+                "ERP Fund Chargeback",
+                "AI ROI Preparedness",
+                "Staff Augmentation"
             ]
         }
     ];
 
+    // Takes visitors to the full Workstreams page
     const openEmail = () => {
-        window.location.href = 'mailto:contact@licentic.com?subject=Project Discussion';
+        window.location.href = '/workstreams';
     };
 
     return (
@@ -173,7 +174,7 @@ const Services = () => {
                 >
                     <Magnetic>
                         <button className="services-cta-button" onClick={openEmail}>
-                            Optimize your spend
+                            Optimize Your Spend <span className="link-arrow" aria-hidden="true">&rarr;</span>
                         </button>
                     </Magnetic>
                 </motion.div>

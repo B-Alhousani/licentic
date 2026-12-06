@@ -2,6 +2,9 @@ import { useEffect, useRef, useState } from "react";
 import Navigation from "../components/Navigation";
 import Footer from "../components/Footer";
 import "./KnowledgeHub.css";
+import { BOOKING_URL } from "../siteLinks";
+import Faq from "../components/Faq";
+import "./Workstreams.css";
 
 export default function KnowledgeHubArticle({ item }) {
   const frameRef = useRef(null);
@@ -10,7 +13,7 @@ export default function KnowledgeHubArticle({ item }) {
   const [isFull, setIsFull] = useState(false);
 
   useEffect(() => {
-    document.title = `${item.title} | Licentic Knowledge Hub`;
+    document.title = `${item.seoTitle || item.title} | Licentic`;
   }, [item]);
 
   // Size the embedded page to its full height so it scrolls with the site.
@@ -70,24 +73,16 @@ export default function KnowledgeHubArticle({ item }) {
     }
   };
 
-  const scrollToContact = () => {
-    const container = document.querySelector(".app");
-    const el = document.getElementById("contact");
-    if (!container || !el) return;
-    const top = container.scrollTop + el.getBoundingClientRect().top - container.getBoundingClientRect().top;
-    container.scrollTo({ top, behavior: "smooth" });
-  };
-
   return (
     <div id="app" className="app">
       <section>
         <Navigation />
         <main className="kh kh-article">
           <div className="kh-container">
-            <a href="/knowledge-hub" className="kh-back">&larr; Knowledge Hub</a>
+            <a href="/knowledge-hub" className="kh-back"><span className="link-arrow link-arrow-back" aria-hidden="true">&larr;</span> Knowledge Hub</a>
             <div className="kh-article-head">
               <span className="kh-tag">{item.tag}</span>
-              <h1 className="kh-title kh-title-left">{item.title}</h1>
+              <h1 className="kh-title kh-title-left">{item.seoTitle || item.title}</h1>
               <p className="kh-intro kh-intro-left">{item.summary}</p>
             </div>
           </div>
@@ -126,12 +121,19 @@ export default function KnowledgeHubArticle({ item }) {
               className="kh-frame"
             />
           </div>
+          {item.faqs && (
+            <section className="kh-container ws-faq-wrap kh-faq" aria-labelledby="kh-faq-title">
+              <span className="ws-eyebrow ws-eyebrow-center">FAQ</span>
+              <h2 id="kh-faq-title" className="ws-section-title">{item.faqTitle || "Frequently Asked Questions"}</h2>
+              <Faq items={item.faqs} />
+            </section>
+          )}
           <div className="kh-container">
             <p className="kh-note">
               Want help applying this to your own estate?{" "}
-              <button type="button" className="kh-link-button" onClick={scrollToContact}>
-                Talk to Licentic
-              </button>
+              <a href={BOOKING_URL} target="_blank" rel="noopener noreferrer" className="kh-link-button">
+                Book a spend review with Licentic <span className="link-arrow" aria-hidden="true">&rarr;</span>
+              </a>
             </p>
           </div>
         </main>

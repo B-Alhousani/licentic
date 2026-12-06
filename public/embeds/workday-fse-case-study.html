@@ -1,0 +1,318 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Workday FSE Trap | Licentic Knowledge Hub</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap">
+<style>
+/* Matches the licentic.com glass theme (see src/styles/glass.css) */
+:root{
+  --bg:#05070a;--fg:#f5f5f7;--text:#e8e8ed;--muted:rgba(235,235,245,.68);--faint:rgba(235,235,245,.45);
+  --green:#10b981;--greenHi:#34d399;--greenSoft:rgba(16,185,129,.14);--cyan:#06b6d4;
+  --red:#f87171;--redSoft:rgba(248,113,113,.12);
+  --glass:linear-gradient(145deg,rgba(255,255,255,.10) 0%,rgba(255,255,255,.035) 45%,rgba(255,255,255,.06) 100%);
+  --glassStrong:rgba(255,255,255,.06);
+  --line:rgba(255,255,255,.14);--lineSoft:rgba(255,255,255,.08);
+  --hi:inset 0 1px 0 rgba(255,255,255,.22),inset 0 0 0 1px rgba(255,255,255,.02);
+  --shadow:0 10px 40px rgba(0,0,0,.35);
+  --sans:-apple-system,BlinkMacSystemFont,"SF Pro Text","Inter","Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+  --head:-apple-system,BlinkMacSystemFont,"SF Pro Display","Inter","Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+  --mono:ui-monospace,"SF Mono",Menlo,Consolas,monospace;
+}
+*{box-sizing:border-box}
+html{background:var(--bg)}
+body{margin:0;overflow-x:hidden;color:var(--text);font-family:var(--sans);line-height:1.6;font-size:16px;-webkit-font-smoothing:antialiased;
+  background:
+    radial-gradient(900px 600px at 8% 0%,rgba(16,185,129,.16),transparent 60%),
+    radial-gradient(800px 700px at 100% 35%,rgba(6,182,212,.10),transparent 60%),
+    radial-gradient(900px 700px at 20% 85%,rgba(59,130,246,.10),transparent 60%),
+    var(--bg)}
+.mono{font-family:var(--mono)}
+.num-font{font-variant-numeric:tabular-nums}
+.wrap{max-width:1080px;margin:0 auto;padding:56px 28px 72px}
+.tag{display:inline-block;font:600 12px/1 var(--sans);letter-spacing:.08em;text-transform:uppercase;color:var(--greenHi);border:1px solid rgba(16,185,129,.4);background:var(--greenSoft);padding:8px 12px;border-radius:980px}
+h1,h2{font-family:var(--head);background:linear-gradient(180deg,#fff 0%,#c7c7cc 100%);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
+h1{font-size:clamp(32px,4.8vw,54px);line-height:1.06;margin:20px 0 16px;font-weight:700;letter-spacing:-.035em}
+h1 em{font-style:normal;background:linear-gradient(90deg,#34d399,#06b6d4);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
+h2{font-size:clamp(24px,3vw,34px);line-height:1.15;margin:0 0 12px;font-weight:700;letter-spacing:-.03em}
+h3{font-family:var(--head);font-size:17px;margin:0 0 6px;font-weight:600;color:var(--fg);letter-spacing:-.01em}
+p{margin:0 0 12px}
+.lead{font-size:18px;color:var(--muted);max-width:780px}
+section{margin-top:88px}
+.eyebrow{font:600 12px/1 var(--sans);letter-spacing:.14em;text-transform:uppercase;color:var(--greenHi);margin-bottom:14px}
+.sub{color:var(--muted);max-width:780px}
+.grid{display:grid;gap:16px}
+.g4{grid-template-columns:repeat(4,1fr)}
+.g3{grid-template-columns:repeat(3,1fr)}
+.g2{grid-template-columns:repeat(2,1fr)}
+@media (max-width:860px){.g4{grid-template-columns:repeat(2,1fr)}.g3,.g2{grid-template-columns:1fr}section{margin-top:64px}}
+@media (max-width:480px){.g4{grid-template-columns:1fr}.wrap{padding:36px 18px 52px}th,td{padding:10px 7px;font-size:12.5px}th{letter-spacing:.06em}.pill{display:none}.card:has(>table){overflow-x:auto;-webkit-overflow-scrolling:touch}}
+.card{background:var(--glass);border:1px solid var(--line);border-radius:24px;padding:24px;box-shadow:var(--hi),var(--shadow);-webkit-backdrop-filter:blur(24px) saturate(170%);backdrop-filter:blur(24px) saturate(170%)}
+.stat .n{font:700 clamp(28px,3.4vw,40px)/1.05 var(--head);letter-spacing:-.03em;margin-bottom:10px;color:var(--fg);font-variant-numeric:tabular-nums}
+.stat .l{color:var(--muted);font-size:14px;line-height:1.45}
+.stat.bad .n{color:var(--red)}
+.stat.good .n{color:var(--greenHi)}
+/* equation */
+.eq{display:flex;overflow:hidden;align-items:center;justify-content:center;gap:18px;flex-wrap:wrap;padding:32px 18px}
+.person{display:flex;flex-direction:column;align-items:center;gap:10px;font:500 13px var(--sans);color:var(--muted)}
+.fig{width:54px;height:76px;position:relative}
+.fig:before{content:"";position:absolute;left:50%;top:0;width:24px;height:24px;margin-left:-12px;border-radius:50%;background:currentColor}
+.fig:after{content:"";position:absolute;left:50%;bottom:0;width:46px;height:44px;margin-left:-23px;border-radius:23px 23px 8px 8px;background:currentColor}
+.fig.pt{color:var(--cyan)}
+.fig.full{color:var(--green);filter:drop-shadow(0 0 14px rgba(16,185,129,.45))}
+.fig.bad{color:var(--red)}
+.op{font:600 28px var(--head);color:var(--faint)}
+.pair{display:flex}
+.pair .fig{margin:0 -11px}
+table{width:100%;border-collapse:collapse;font-size:15px}
+th,td{text-align:left;padding:13px 16px;border-bottom:1px solid var(--lineSoft);vertical-align:top}
+th{font:600 11px var(--sans);letter-spacing:.12em;text-transform:uppercase;color:var(--faint)}
+td.num{font-variant-numeric:tabular-nums;text-align:right;white-space:nowrap}
+th.num{text-align:right}
+tr.total td{font-weight:700;border-bottom:none;color:var(--fg)}
+td.mono{font-family:var(--sans);font-variant-numeric:tabular-nums;color:var(--fg);font-weight:500}
+.pill{display:inline-block;font:500 11px var(--sans);padding:3px 9px;border-radius:980px;background:rgba(255,255,255,.06);color:var(--muted);border:1px solid var(--line);margin-left:4px}
+.find{position:relative;overflow:hidden}
+.find:before{content:"";position:absolute;inset:0;background:radial-gradient(420px circle at 0% 0%,var(--redSoft),transparent 60%);pointer-events:none}
+.find>*{position:relative}
+.find .k{font:600 12px var(--sans);color:var(--red);letter-spacing:.1em;margin-bottom:10px}
+.find .imp{display:inline-block;font:600 13px var(--sans);color:var(--fg);margin-top:12px;padding:5px 11px;border-radius:980px;background:var(--redSoft);border:1px solid rgba(248,113,113,.35)}
+.steps{counter-reset:s;display:grid;gap:14px}
+.step{display:grid;grid-template-columns:52px 1fr;gap:18px;align-items:start;padding:20px 22px;border-radius:24px;background:var(--glass);border:1px solid var(--line);box-shadow:var(--hi)}
+.step:before{counter-increment:s;content:counter(s,decimal-leading-zero);font:700 17px var(--head);color:var(--greenHi);border:1px solid rgba(16,185,129,.4);background:var(--greenSoft);border-radius:16px;height:52px;display:flex;align-items:center;justify-content:center}
+.step p{color:var(--muted);margin:0}
+/* calculator */
+.calc{display:grid;grid-template-columns:1.1fr .9fr;gap:20px}
+@media (max-width:860px){.calc{grid-template-columns:1fr}}
+.field{display:grid;grid-template-columns:1fr 130px;gap:10px;align-items:center;margin-bottom:12px}
+.field label{font-size:14px;color:var(--muted)}
+.field input{width:100%;background:rgba(255,255,255,.05);border:1px solid var(--line);color:var(--fg);border-radius:12px;padding:10px 12px;font:500 15px var(--sans);font-variant-numeric:tabular-nums;text-align:right;transition:border-color .2s}
+.field input:hover{border-color:rgba(255,255,255,.22)}
+.field input:focus{outline:2px solid var(--green);outline-offset:1px;border-color:transparent}
+.grp{font:600 11px var(--sans);letter-spacing:.14em;text-transform:uppercase;color:var(--greenHi);margin:20px 0 12px}
+.grp:first-child{margin-top:0}
+.res .row{display:flex;justify-content:space-between;gap:12px;padding:13px 0;border-bottom:1px solid var(--lineSoft);color:var(--muted)}
+.res .row span:last-child{font:600 17px var(--head);color:var(--fg);font-variant-numeric:tabular-nums}
+.res .big{margin-top:20px;padding:20px;border-radius:18px;background:radial-gradient(360px circle at 0% 0%,rgba(248,113,113,.18),transparent 65%),rgba(255,255,255,.03);border:1px solid rgba(248,113,113,.35)}
+.res .big .n{font:700 38px/1.1 var(--head);letter-spacing:-.03em;color:var(--red);font-variant-numeric:tabular-nums}
+.res .big .l{color:var(--muted);font-size:14px;margin-top:6px}
+.bar{height:10px;border-radius:980px;background:rgba(255,255,255,.07);overflow:hidden;margin:6px 0 2px}
+.bar i{display:block;height:100%;border-radius:980px;background:linear-gradient(90deg,#10b981,#06b6d4)}
+.bar.r i{background:linear-gradient(90deg,#f87171,#fb923c)}
+.check{list-style:none;margin:0;padding:0;columns:2;column-gap:28px}
+@media (max-width:860px){.check{columns:1}}
+.check li{break-inside:avoid;padding:12px 0 12px 32px;position:relative;border-bottom:1px solid var(--lineSoft);color:var(--muted)}
+.check li:before{content:"";position:absolute;left:0;top:16px;width:16px;height:16px;border:1.5px solid var(--green);border-radius:6px;box-shadow:0 0 10px rgba(16,185,129,.35)}
+.check b{color:var(--fg);font-weight:600}
+.cta{margin-top:88px;display:grid;grid-template-columns:auto 1fr auto;gap:24px;align-items:center;background:radial-gradient(520px circle at 0% 0%,rgba(16,185,129,.28),transparent 60%),var(--glass);border:1px solid rgba(16,185,129,.45);border-radius:24px;padding:30px;box-shadow:var(--hi),var(--shadow)}
+@media (max-width:860px){.cta{grid-template-columns:1fr}}
+.chest{width:84px;height:84px}
+.cta .quote{font-family:var(--head);font-size:22px;font-weight:600;line-height:1.35;letter-spacing:-.02em;color:var(--fg)}
+.cta .quote span{color:var(--greenHi)}
+.btn{display:inline-flex;align-items:center;gap:8px;background:var(--green);color:#04130d;font-weight:600;text-decoration:none;padding:13px 22px;border-radius:980px;white-space:nowrap;box-shadow:0 8px 24px rgba(16,185,129,.35);transition:transform .25s ease,box-shadow .25s ease}
+.btn:hover{transform:translateY(-2px);box-shadow:0 12px 30px rgba(16,185,129,.45)}
+.btn .arr{transition:transform .25s ease}
+.btn:hover .arr{transform:translateX(3px)}
+.fine{margin-top:32px;font-size:12px;color:var(--faint);max-width:900px}
+/* Phones: keep the tables inside the screen */
+@media (max-width:480px){.pill{display:none}.card:has(>table){padding:4px 2px}th,td{padding:10px 6px}th.num,td.num{padding-left:2px}}
+</style>
+</head>
+<body>
+<div class="wrap" id="wrap">
+
+<!-- HERO -->
+<span class="tag">Case study · Workday HCM</span>
+<h1>Two part timers, one license.<br><em>Unless your tenant says otherwise.</em></h1>
+<p class="lead">Workday does not bill on headcount. It bills on Full Service Equivalents (FSE), a weighted worker count defined in your order form. When the worker data in your tenant does not match the categories in your contract, you pay full price for people who should count as half, a quarter, or nothing at all. Here is how a few configuration gaps grew into a seven figure overspend, and how Licentic recalculates the count.</p>
+
+<div class="grid g4" style="margin-top:32px">
+  <div class="card stat"><div class="n">19,200</div><div class="l">worker records in the Workday tenant</div></div>
+  <div class="card stat good"><div class="n">14,000</div><div class="l">FSE the contract actually required</div></div>
+  <div class="card stat bad"><div class="n">$1.02M</div><div class="l">overbilled every year at true up</div></div>
+  <div class="card stat bad"><div class="n">$5.6M</div><div class="l">exposure across a five year term</div></div>
+</div>
+
+<!-- HOW WORKDAY COUNTS -->
+<section>
+  <div class="eyebrow">How Workday counts you</div>
+  <h2>The FSE metric in one picture</h2>
+  <p class="sub">Each worker category in your contract carries a weight. A full time employee counts as one FSE. If your contract weights part time workers at 50%, two of them together count as one full time equivalent. Contingent workers are often weighted lower again, and inactive records should count as zero.</p>
+  <div class="card eq" style="margin-top:20px">
+    <div class="person"><div class="pair"><div class="fig pt"></div><div class="fig pt"></div></div>2 part time × 50%</div>
+    <div class="op">=</div>
+    <div class="person"><div class="fig full"></div>1 FSE</div>
+    <div class="op" style="margin:0 10px">≠</div>
+    <div class="person"><div class="pair"><div class="fig bad"></div><div class="fig bad"></div></div>2 FSE if billed as headcount</div>
+  </div>
+  <div class="card" style="margin-top:16px;padding:6px 8px">
+    <table>
+      <thead><tr><th>Worker category</th><th>Typical weight</th><th>What decides it</th></tr></thead>
+      <tbody>
+        <tr><td>Full time employee</td><td class="mono">100%</td><td style="color:var(--muted)">The anchor unit. Fixed, but classification still matters.</td></tr>
+        <tr><td>Part time employee</td><td class="mono">25% to 50%</td><td style="color:var(--muted)">Set in your order form. Often tied to a weekly hours threshold.</td></tr>
+        <tr><td>Contingent worker</td><td class="mono">15% to 65%</td><td style="color:var(--muted)">Custom category. Depends on the access contractors have in the tenant.</td></tr>
+        <tr><td>Seasonal, intern, fixed term</td><td class="mono">Negotiable</td><td style="color:var(--muted)">Only reduced if a custom category was agreed at signature.</td></tr>
+        <tr><td>Terminated, pre hire, test records</td><td class="mono">0%</td><td style="color:var(--muted)">Zero only if they are out of the active population on the count date.</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<!-- SCENARIO -->
+<section>
+  <div class="eyebrow">The scenario</div>
+  <h2>A multi site healthcare group in the GCC</h2>
+  <p class="sub">Workday HCM, Payroll, Time Tracking and Talent on a five year subscription, priced per FSE with a 5% annual uplift and no reduction allowed below the committed count. The contract weighted part time workers at 50% and contingent workers at 25%. At the annual true up, the vendor's count came back at 17,400 FSE. Licentic recalculated it at 14,000.</p>
+
+  <div class="grid g2" style="margin-top:20px">
+    <div class="card find">
+      <div class="k">FINDING 01 · TIME TYPE</div>
+      <h3>Part time staff flagged as full time</h3>
+      <p style="color:var(--muted)">1,400 nurses and clinic staff on 20 to 24 scheduled hours sat on positions cloned from full time templates. Their FTE percentage said 50%; their Time Type said Full time. The bill follows the Time Type.</p>
+      <div class="imp">+700 FSE billed</div>
+    </div>
+    <div class="card find">
+      <div class="k">FINDING 02 · WORKER TYPE</div>
+      <h3>Contractors hired as fixed term employees</h3>
+      <p style="color:var(--muted)">2,000 locum doctors and agency staff were onboarded as Employee, Fixed Term to reuse an existing hire process, rather than as Contingent Workers. Each counted at 100% instead of 25%.</p>
+      <div class="imp">+1,500 FSE billed</div>
+    </div>
+    <div class="card find">
+      <div class="k">FINDING 03 · DATA HYGIENE</div>
+      <h3>Records that should not be counted at all</h3>
+      <p style="color:var(--muted)">1,200 records were still active on the count date: leavers with unprocessed terminations, pre hires for a clinic that opened late, and test workers from the implementation.</p>
+      <div class="imp">+1,200 FSE billed</div>
+    </div>
+    <div class="card find">
+      <div class="k">FINDING 04 · THE RATCHET</div>
+      <h3>An inflated baseline that never comes down</h3>
+      <p style="color:var(--muted)">Because the contract allowed true ups but no true downs, every overcounted worker became the new floor, and the 5% uplift compounded on top of it for the remaining term.</p>
+      <div class="imp">Locked in until renewal</div>
+    </div>
+  </div>
+
+  <div class="card" style="margin-top:16px;padding:6px 8px">
+    <table>
+      <thead><tr><th>Category</th><th class="num">Records</th><th class="num">As billed</th><th class="num">Per contract</th></tr></thead>
+      <tbody>
+        <tr><td>Full time employees</td><td class="num">11,000</td><td class="num">11,000</td><td class="num">11,000</td></tr>
+        <tr><td>Part time, correctly flagged <span class="pill">50%</span></td><td class="num">3,600</td><td class="num">1,800</td><td class="num">1,800</td></tr>
+        <tr><td>Part time, flagged full time <span class="pill">50%</span></td><td class="num">1,400</td><td class="num">1,400</td><td class="num">700</td></tr>
+        <tr><td>Contingent, set up as fixed term <span class="pill">25%</span></td><td class="num">2,000</td><td class="num">2,000</td><td class="num">500</td></tr>
+        <tr><td>Stale, pre hire and test records <span class="pill">0%</span></td><td class="num">1,200</td><td class="num">1,200</td><td class="num">0</td></tr>
+        <tr class="total"><td>Total FSE</td><td class="num">19,200</td><td class="num" style="color:var(--red)">17,400</td><td class="num" style="color:var(--green)">14,000</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p class="sub" style="margin-top:14px;font-size:14px">At an illustrative blended rate of $300 per FSE per year across the four modules, the 3,400 FSE gap is $1.02M a year. Compounded at 5% over five years it reaches $5.6M, before the inflated baseline is carried into the renewal.</p>
+</section>
+
+<!-- METHOD -->
+<section>
+  <div class="eyebrow">How Licentic gets to the effective count</div>
+  <h2>From worker records to the number you should pay for</h2>
+  <p class="sub" style="margin-bottom:22px">We sit exactly where the contract meets the tenant. The goal is a defensible FSE count, backed by worker level evidence, delivered before your true up or renewal date.</p>
+  <div class="steps">
+    <div class="step"><div><h3>Decode the order form</h3><p>We extract the FSE definition, every worker category and its weight, the hours threshold for part time, the count date, true up and true down terms, the uplift cap, and which modules are priced on full FSE versus actual users of that service.</p></div></div>
+    <div class="step"><div><h3>Extract the tenant</h3><p>We pull every worker with Worker Type, Employee Type, Contingent Worker Type, Time Type, scheduled and default weekly hours, FTE percentage, status and hire or termination dates. Read only, from standard Workday reports.</p></div></div>
+    <div class="step"><div><h3>Reconcile and reclassify</h3><p>Each record is mapped to a contract category. We flag Time Type that contradicts scheduled hours, contractors set up as employees, workers with additional jobs counted twice, rehires with duplicate records, and inactive or test records still in scope.</p></div></div>
+    <div class="step"><div><h3>Model the effective FSE</h3><p>We calculate the count the contract actually supports and model it forward: hiring plans, seasonal peaks against the count date, acquisitions and divestments, so you know the number at true up and at renewal before Workday does.</p></div></div>
+    <div class="step"><div><h3>Negotiate and govern</h3><p>We bring the evidence to the true up or renewal ahead of the anniversary: corrected counts, better weights, custom categories for locums, interns and seasonal staff, exclusions, and caps. Then automated signals watch worker data monthly so the count never drifts again.</p></div></div>
+  </div>
+</section>
+
+<!-- CALCULATOR -->
+<section>
+  <div class="eyebrow">Try it on your own numbers</div>
+  <h2>Headcount versus FSE: what is the gap?</h2>
+  <p class="sub" style="margin-bottom:20px">Enter your worker population and the weights from your order form. The calculator compares paying on raw headcount with paying on the weighted count your contract supports.</p>
+  <div class="calc">
+    <div class="card">
+      <div class="grp">Workforce</div>
+      <div class="field"><label for="ft">Full time employees</label><input id="ft" type="number" min="0" value="11000"></div>
+      <div class="field"><label for="pt">Part time employees</label><input id="pt" type="number" min="0" value="5000"></div>
+      <div class="field"><label for="cw">Contingent workers</label><input id="cw" type="number" min="0" value="2000"></div>
+      <div class="field"><label for="st">Inactive, pre hire or test records</label><input id="st" type="number" min="0" value="1200"></div>
+      <div class="grp">Contract terms</div>
+      <div class="field"><label for="ptw">Part time weight (%)</label><input id="ptw" type="number" min="0" max="100" value="50"></div>
+      <div class="field"><label for="cww">Contingent weight (%)</label><input id="cww" type="number" min="0" max="100" value="25"></div>
+      <div class="field"><label for="rate">Price per FSE per year (USD)</label><input id="rate" type="number" min="0" value="300"></div>
+      <div class="field"><label for="yrs">Remaining term (years)</label><input id="yrs" type="number" min="1" max="10" value="5"></div>
+      <div class="field" style="margin-bottom:0"><label for="up">Annual uplift (%)</label><input id="up" type="number" min="0" max="20" value="5"></div>
+    </div>
+    <div class="card res">
+      <div class="row"><span>Counted as headcount</span><span id="hc">0</span></div>
+      <div class="bar r"><i id="bhc" style="width:100%"></i></div>
+      <div class="row"><span>Effective FSE per contract</span><span id="fse" style="color:var(--green)">0</span></div>
+      <div class="bar"><i id="bfse" style="width:70%"></i></div>
+      <div class="row"><span>Overcounted units</span><span id="gap">0</span></div>
+      <div class="row"><span>Overspend in year one</span><span id="y1">$0</span></div>
+      <div class="big"><div class="n" id="tot">$0</div><div class="l" id="totl">overspend across the remaining term</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- CHECKLIST -->
+<section>
+  <div class="eyebrow">Before your next true up</div>
+  <h2>Ten questions to ask about your Workday count</h2>
+  <ul class="check" style="margin-top:18px">
+    <li><b>Is the metric FSE or plain headcount?</b> If it is headcount, the lever is the renewal, not the true up.</li>
+    <li><b>What weight do part time workers carry,</b> and is part time defined by Time Type or by weekly hours?</li>
+    <li><b>Does Time Type agree with scheduled hours</b> for every position in the tenant?</li>
+    <li><b>Are contractors set up as Contingent Workers,</b> or as fixed term employees?</li>
+    <li><b>Is there a custom category</b> for locums, interns, seasonal or field staff?</li>
+    <li><b>On which date is the count taken,</b> and does it fall in your seasonal peak?</li>
+    <li><b>Are terminations processed</b> before the count date, and are test and pre hire records excluded?</li>
+    <li><b>Do workers with additional jobs</b> or rehire records count once or twice?</li>
+    <li><b>Which add ons are priced on full FSE</b> when only a subset of workers use them?</li>
+    <li><b>Can the count ever come down,</b> and is the annual uplift capped?</li>
+  </ul>
+</section>
+
+<!-- CTA -->
+<div class="cta">
+  <svg class="chest" viewBox="0 0 84 84" fill="none" aria-hidden="true">
+    <rect x="10" y="34" width="64" height="38" rx="5" fill="rgba(255,255,255,.06)" stroke="#34d399" stroke-width="2"/>
+    <path d="M10 34c0-12 9-20 20-20h24c11 0 20 8 20 20" fill="rgba(255,255,255,.10)" stroke="#34d399" stroke-width="2"/>
+    <rect x="36" y="40" width="12" height="14" rx="3" fill="#10b981"/>
+    <circle cx="42" cy="46" r="2" fill="#05070a"/>
+    <path d="M10 46h64" stroke="#06b6d4" stroke-width="1.5" opacity=".5"/>
+    <circle cx="26" cy="12" r="4" fill="#10b981" opacity=".8"/><circle cx="58" cy="9" r="3" fill="#10b981" opacity=".6"/><circle cx="44" cy="5" r="2.5" fill="#06b6d4" opacity=".7"/>
+  </svg>
+  <div class="quote">Only once you understand how you are counted <span>can you start saving.</span></div>
+  <a class="btn" href="https://bookings.cloud.microsoft/book/Licentic1@licentic.com/" target="_blank" rel="noopener noreferrer">Recalculate My Workday Count <span class="arr" aria-hidden="true">&rarr;</span></a>
+</div>
+
+<p class="fine">This case study is an illustrative composite based on common Workday contract structures. Figures, rates and weights are modeled for illustration only; FSE categories and weights vary by contract, so always refer to your own order form. Workday is a trademark of Workday, Inc. Licentic is independent and not affiliated with Workday.</p>
+</div>
+
+<script>
+(function(){
+  var ids=["ft","pt","cw","st","ptw","cww","rate","yrs","up"],el={};
+  ids.forEach(function(i){el[i]=document.getElementById(i);el[i].addEventListener("input",calc);});
+  function v(i){var n=parseFloat(el[i].value);return isNaN(n)||n<0?0:n;}
+  var nf=new Intl.NumberFormat("en-US",{maximumFractionDigits:0});
+  function money(x){if(x>=1e6)return "$"+(x/1e6).toFixed(2)+"M";if(x>=1e3)return "$"+nf.format(Math.round(x/1e3))+"K";return "$"+nf.format(x);}
+  function calc(){
+    var ft=v("ft"),pt=v("pt"),cw=v("cw"),st=v("st");
+    var hc=ft+pt+cw+st;
+    var fse=ft+pt*v("ptw")/100+cw*v("cww")/100;
+    var gap=Math.max(0,hc-fse),rate=v("rate"),yrs=Math.max(1,Math.round(v("yrs"))),up=v("up")/100;
+    var y1=gap*rate,tot=0;for(var y=0;y<yrs;y++)tot+=y1*Math.pow(1+up,y);
+    document.getElementById("hc").textContent=nf.format(hc);
+    document.getElementById("fse").textContent=nf.format(fse);
+    document.getElementById("gap").textContent=nf.format(gap);
+    document.getElementById("y1").textContent=money(y1);
+    document.getElementById("tot").textContent=money(tot);
+    document.getElementById("totl").textContent="overspend across a "+yrs+" year term if billed on headcount";
+    document.getElementById("bfse").style.width=(hc?Math.min(100,fse/hc*100):0)+"%";
+  }
+  calc();
+})();
+</script>
+</body>
+</html>

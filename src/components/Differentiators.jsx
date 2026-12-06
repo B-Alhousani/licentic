@@ -10,8 +10,8 @@ const Differentiators = () => {
                     <path d="M12 6v6l4 2" />
                 </svg>
             ),
-            title: "CONTINGENT PRICING MODEL",
-            description: "Our contingent based pricing model is aligned with the realized value not hours worked. Your success is our success."
+            title: "Contingent Pricing Model",
+            description: "Our contingent based pricing model is aligned with the realized value, not hours worked. Your success is our success."
         },
         {
             icon: (
@@ -29,8 +29,8 @@ const Differentiators = () => {
                     <circle cx="12" cy="10" r="3" />
                 </svg>
             ),
-            title: "FUTURE-ALIGNED",
-            description: "We position clients for sustainable, compliant procurement — structured for where the market is heading, not where it has been."
+            title: "Future-Aligned",
+            description: "We position clients for sustainable, compliant procurement, structured for where the market is heading, not where it has been."
         },
         {
             icon: (
@@ -40,8 +40,8 @@ const Differentiators = () => {
                     <path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z" />
                 </svg>
             ),
-            title: "CULTURAL FLUENCY",
-            description: "Our cultural fluency, regulatory awareness, and regional specific negotiation dynamics. what works in london doesn't work in Abu Dhabi"
+            title: "Cultural Fluency",
+            description: "Our cultural fluency, regulatory awareness, and region specific negotiation dynamics give us an edge. What works in London doesn't work in the Middle East."
         }
     ];
 

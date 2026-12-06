@@ -12,8 +12,8 @@ const MarketDrivers = () => {
                     <path d="M8 17v-3" />
                 </svg>
             ),
-            title: "UNMANAGED IT USAGE INCREASES COST",
-            description: "Organizations lose track of licenses, pay for unused seats. Software sprawl leads to hidden costs."
+            title: "Unmanaged IT Usage Increases Cost",
+            description: "Organizations lose track of licenses and pay for unused seats. Software sprawl leads to hidden costs."
         },
         {
             icon: (
@@ -24,7 +24,7 @@ const MarketDrivers = () => {
                     <line x1="9" y1="11" x2="12" y2="11" />
                 </svg>
             ),
-            title: "INEFFICIENT LICENSE RENEWAL PRACTICES",
+            title: "Inefficient License Renewal Practices",
             description: "Companies auto-renew agreements at inflated prices, missing optimization opportunities every cycle."
         },
         {
@@ -35,7 +35,7 @@ const MarketDrivers = () => {
                     <path d="M12 16h.01" />
                 </svg>
             ),
-            title: "INCREASED RISK OF NON-COMPLIANCE",
+            title: "Increased Risk of Non-Compliance",
             description: "Unmanaged spend can result in multi-million dollar liabilities. Non-compliance risks appear with complex licensing models."
         }
     ];
