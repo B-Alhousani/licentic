@@ -37,7 +37,7 @@ const Footer = () => {
                         <div className="footer-brand-column">
                             <img src={licenticLogo} alt="Licentic" className="footer-brand-logo" />
                             <p className="footer-tagline">
-                                You only pay when we win, and we only win when you do. Pure alignment, relentless drive, massive results. Success isn’t promised. It’s paid for.
+                                Pay for what you use. Save on what you don’t.
                             </p>
                             <div className="footer-certifications">
                                 {vendors.map((v) => (

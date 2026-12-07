@@ -9,8 +9,6 @@ import Faq from "../components/Faq";
 import generalFaqs from "./faqData";
 
 const stats = [
-  { value: "$25M+", label: "in verified client savings" },
-  { value: "100%", label: "audit defense pass rate to date" },
   { value: "6 to 8", label: "weeks for a typical engagement" },
   { value: "10+", label: "top technology vendors covered" },
 ];
