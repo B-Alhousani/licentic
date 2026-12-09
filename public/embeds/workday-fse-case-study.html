@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>The Workday FSE Trap | Licentic Knowledge Hub</title>
+<title>Workday FSE: Get the New Deal Right | Licentic Knowledge Hub</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap">
 <style>
@@ -125,13 +125,13 @@ td.mono{font-family:var(--sans);font-variant-numeric:tabular-nums;color:var(--fg
 
 <!-- HERO -->
 <span class="tag">Case study · Workday HCM</span>
-<h1>Two part timers, one license.<br><em>Unless your tenant says otherwise.</em></h1>
-<p class="lead">Workday does not bill on headcount. It bills on Full Service Equivalents (FSE), a weighted worker count defined in your order form. When the worker data in your tenant does not match the categories in your contract, you pay full price for people who should count as half, a quarter, or nothing at all. Here is how a few configuration gaps grew into a seven figure overspend, and how Licentic recalculates the count.</p>
+<h1>Two part timers, one license.<br><em>Unless your contract says otherwise.</em></h1>
+<p class="lead">Workday does not price on headcount. It prices on Full Service Equivalents (FSE), a weighted worker count you commit to in the order form. When a new deal is sized from a raw HR export instead of the worker categories the contract allows, you commit to full price for people who should count as half, a quarter, or nothing at all, for the whole term. Here is how a few sizing gaps grew into a seven figure overcommitment, and how Licentic recalculates the count before you sign.</p>
 
 <div class="grid g4" style="margin-top:32px">
-  <div class="card stat"><div class="n">19,200</div><div class="l">worker records in the Workday tenant</div></div>
-  <div class="card stat good"><div class="n">14,000</div><div class="l">FSE the contract actually required</div></div>
-  <div class="card stat bad"><div class="n">$1.02M</div><div class="l">overbilled every year at true up</div></div>
+  <div class="card stat"><div class="n">19,200</div><div class="l">worker records in the HR export</div></div>
+  <div class="card stat good"><div class="n">14,000</div><div class="l">FSE the business actually needed</div></div>
+  <div class="card stat bad"><div class="n">$1.02M</div><div class="l">overcommitted in year one</div></div>
   <div class="card stat bad"><div class="n">$5.6M</div><div class="l">exposure across a five year term</div></div>
 </div>
 
@@ -139,23 +139,23 @@ td.mono{font-family:var(--sans);font-variant-numeric:tabular-nums;color:var(--fg
 <section>
   <div class="eyebrow">How Workday counts you</div>
   <h2>The FSE metric in one picture</h2>
-  <p class="sub">Each worker category in your contract carries a weight. A full time employee counts as one FSE. If your contract weights part time workers at 50%, two of them together count as one full time equivalent. Contingent workers are often weighted lower again, and inactive records should count as zero.</p>
+  <p class="sub">Each worker category in your contract carries a weight, agreed when the deal is signed. A full time employee counts as one FSE. If your contract weights part time workers at 50%, two of them together count as one full time equivalent. Contingent workers are often weighted lower again, and inactive records should count as zero.</p>
   <div class="card eq" style="margin-top:20px">
     <div class="person"><div class="pair"><div class="fig pt"></div><div class="fig pt"></div></div>2 part time × 50%</div>
     <div class="op">=</div>
     <div class="person"><div class="fig full"></div>1 FSE</div>
     <div class="op" style="margin:0 10px">≠</div>
-    <div class="person"><div class="pair"><div class="fig bad"></div><div class="fig bad"></div></div>2 FSE if billed as headcount</div>
+    <div class="person"><div class="pair"><div class="fig bad"></div><div class="fig bad"></div></div>2 FSE if sized on headcount</div>
   </div>
   <div class="card" style="margin-top:16px;padding:6px 8px">
     <table>
       <thead><tr><th>Worker category</th><th>Typical weight</th><th>What decides it</th></tr></thead>
       <tbody>
         <tr><td>Full time employee</td><td class="mono">100%</td><td style="color:var(--muted)">The anchor unit. Fixed, but classification still matters.</td></tr>
-        <tr><td>Part time employee</td><td class="mono">25% to 50%</td><td style="color:var(--muted)">Set in your order form. Often tied to a weekly hours threshold.</td></tr>
-        <tr><td>Contingent worker</td><td class="mono">15% to 65%</td><td style="color:var(--muted)">Custom category. Depends on the access contractors have in the tenant.</td></tr>
-        <tr><td>Seasonal, intern, fixed term</td><td class="mono">Negotiable</td><td style="color:var(--muted)">Only reduced if a custom category was agreed at signature.</td></tr>
-        <tr><td>Terminated, pre hire, test records</td><td class="mono">0%</td><td style="color:var(--muted)">Zero only if they are out of the active population on the count date.</td></tr>
+        <tr><td>Part time employee</td><td class="mono">25% to 50%</td><td style="color:var(--muted)">Agreed in your order form. Often tied to a weekly hours threshold.</td></tr>
+        <tr><td>Contingent worker</td><td class="mono">15% to 65%</td><td style="color:var(--muted)">Custom category. Agree it, and its weight, during the deal.</td></tr>
+        <tr><td>Seasonal, intern, fixed term</td><td class="mono">Negotiable</td><td style="color:var(--muted)">Only reduced if a custom category is agreed before signature.</td></tr>
+        <tr><td>Terminated, pre hire, test records</td><td class="mono">0%</td><td style="color:var(--muted)">Zero, as long as they are left out of the count the deal is sized on.</td></tr>
       </tbody>
     </table>
   </div>
@@ -165,62 +165,62 @@ td.mono{font-family:var(--sans);font-variant-numeric:tabular-nums;color:var(--fg
 <section>
   <div class="eyebrow">The scenario</div>
   <h2>A multi site healthcare group in the GCC</h2>
-  <p class="sub">Workday HCM, Payroll, Time Tracking and Talent on a five year subscription, priced per FSE with a 5% annual uplift and no reduction allowed below the committed count. The contract weighted part time workers at 50% and contingent workers at 25%. At the annual true up, the vendor's count came back at 17,400 FSE. Licentic recalculated it at 14,000.</p>
+  <p class="sub">The group was moving its HR, payroll and talent processes to Workday. The proposal covered HCM, Payroll, Time Tracking and Talent on a five year subscription, priced per FSE with a 5% annual uplift and no reduction allowed below the committed count, with part time workers weighted at 50% and contingent workers at 25%. The deal was sized at 17,400 FSE from an export of the group's current HR system. Before signing, Licentic recalculated it at 14,000.</p>
 
   <div class="grid g2" style="margin-top:20px">
     <div class="card find">
-      <div class="k">FINDING 01 · TIME TYPE</div>
+      <div class="k">FINDING 01 · WORKING HOURS</div>
       <h3>Part time staff flagged as full time</h3>
-      <p style="color:var(--muted)">1,400 nurses and clinic staff on 20 to 24 scheduled hours sat on positions cloned from full time templates. Their FTE percentage said 50%; their Time Type said Full time. The bill follows the Time Type.</p>
-      <div class="imp">+700 FSE billed</div>
+      <p style="color:var(--muted)">1,400 nurses and clinic staff contracted for 20 to 24 hours a week were recorded as full time in the old HR system, because their positions were copied from full time templates. The export counted them as full time, so the proposal did too.</p>
+      <div class="imp">+700 FSE proposed</div>
     </div>
     <div class="card find">
       <div class="k">FINDING 02 · WORKER TYPE</div>
-      <h3>Contractors hired as fixed term employees</h3>
-      <p style="color:var(--muted)">2,000 locum doctors and agency staff were onboarded as Employee, Fixed Term to reuse an existing hire process, rather than as Contingent Workers. Each counted at 100% instead of 25%.</p>
-      <div class="imp">+1,500 FSE billed</div>
+      <h3>Contractors sized as employees</h3>
+      <p style="color:var(--muted)">2,000 locum doctors and agency staff were held as fixed term employees in the old system. The proposal counted each of them at 100%; agreed as Contingent Workers, they count at 25%.</p>
+      <div class="imp">+1,500 FSE proposed</div>
     </div>
     <div class="card find">
       <div class="k">FINDING 03 · DATA HYGIENE</div>
       <h3>Records that should not be counted at all</h3>
-      <p style="color:var(--muted)">1,200 records were still active on the count date: leavers with unprocessed terminations, pre hires for a clinic that opened late, and test workers from the implementation.</p>
-      <div class="imp">+1,200 FSE billed</div>
+      <p style="color:var(--muted)">1,200 records in the export should never have been counted: leavers awaiting termination, pre hires for a clinic not yet open, and duplicate or test entries.</p>
+      <div class="imp">+1,200 FSE proposed</div>
     </div>
     <div class="card find">
-      <div class="k">FINDING 04 · THE RATCHET</div>
-      <h3>An inflated baseline that never comes down</h3>
-      <p style="color:var(--muted)">Because the contract allowed true ups but no true downs, every overcounted worker became the new floor, and the 5% uplift compounded on top of it for the remaining term.</p>
-      <div class="imp">Locked in until renewal</div>
+      <div class="k">FINDING 04 · THE COMMITMENT</div>
+      <h3>A floor that never comes down</h3>
+      <p style="color:var(--muted)">The draft order form allowed true ups but no true downs, so the inflated count signed on day one would have become the floor, with the 5% uplift compounding on top of it for the whole term.</p>
+      <div class="imp">Locked in for five years</div>
     </div>
   </div>
 
   <div class="card" style="margin-top:16px;padding:6px 8px">
     <table>
-      <thead><tr><th>Category</th><th class="num">Records</th><th class="num">As billed</th><th class="num">Per contract</th></tr></thead>
+      <thead><tr><th>Category</th><th class="num">Records</th><th class="num">As proposed</th><th class="num">Right sized</th></tr></thead>
       <tbody>
         <tr><td>Full time employees</td><td class="num">11,000</td><td class="num">11,000</td><td class="num">11,000</td></tr>
         <tr><td>Part time, correctly flagged <span class="pill">50%</span></td><td class="num">3,600</td><td class="num">1,800</td><td class="num">1,800</td></tr>
-        <tr><td>Part time, flagged full time <span class="pill">50%</span></td><td class="num">1,400</td><td class="num">1,400</td><td class="num">700</td></tr>
-        <tr><td>Contingent, set up as fixed term <span class="pill">25%</span></td><td class="num">2,000</td><td class="num">2,000</td><td class="num">500</td></tr>
-        <tr><td>Stale, pre hire and test records <span class="pill">0%</span></td><td class="num">1,200</td><td class="num">1,200</td><td class="num">0</td></tr>
+        <tr><td>Part time, recorded as full time <span class="pill">50%</span></td><td class="num">1,400</td><td class="num">1,400</td><td class="num">700</td></tr>
+        <tr><td>Contingent, recorded as fixed term <span class="pill">25%</span></td><td class="num">2,000</td><td class="num">2,000</td><td class="num">500</td></tr>
+        <tr><td>Leavers, pre hire and test records <span class="pill">0%</span></td><td class="num">1,200</td><td class="num">1,200</td><td class="num">0</td></tr>
         <tr class="total"><td>Total FSE</td><td class="num">19,200</td><td class="num" style="color:var(--red)">17,400</td><td class="num" style="color:var(--green)">14,000</td></tr>
       </tbody>
     </table>
   </div>
-  <p class="sub" style="margin-top:14px;font-size:14px">At an illustrative blended rate of $300 per FSE per year across the four modules, the 3,400 FSE gap is $1.02M a year. Compounded at 5% over five years it reaches $5.6M, before the inflated baseline is carried into the renewal.</p>
+  <p class="sub" style="margin-top:14px;font-size:14px">At an illustrative blended rate of $300 per FSE per year across the four modules, the 3,400 FSE gap is $1.02M in year one. Compounded at 5% over five years it reaches $5.6M, and the inflated count would have carried into the renewal.</p>
 </section>
 
 <!-- METHOD -->
 <section>
-  <div class="eyebrow">How Licentic gets to the effective count</div>
-  <h2>From worker records to the number you should pay for</h2>
-  <p class="sub" style="margin-bottom:22px">We sit exactly where the contract meets the tenant. The goal is a defensible FSE count, backed by worker level evidence, delivered before your true up or renewal date.</p>
+  <div class="eyebrow">How Licentic right sizes the deal</div>
+  <h2>From worker records to the number you should commit to</h2>
+  <p class="sub" style="margin-bottom:22px">We sit between the proposal and your HR data. The goal is a defensible FSE count, backed by worker level evidence, agreed before you sign.</p>
   <div class="steps">
-    <div class="step"><div><h3>Decode the order form</h3><p>We extract the FSE definition, every worker category and its weight, the hours threshold for part time, the count date, true up and true down terms, the uplift cap, and which modules are priced on full FSE versus actual users of that service.</p></div></div>
-    <div class="step"><div><h3>Extract the tenant</h3><p>We pull every worker with Worker Type, Employee Type, Contingent Worker Type, Time Type, scheduled and default weekly hours, FTE percentage, status and hire or termination dates. Read only, from standard Workday reports.</p></div></div>
-    <div class="step"><div><h3>Reconcile and reclassify</h3><p>Each record is mapped to a contract category. We flag Time Type that contradicts scheduled hours, contractors set up as employees, workers with additional jobs counted twice, rehires with duplicate records, and inactive or test records still in scope.</p></div></div>
-    <div class="step"><div><h3>Model the effective FSE</h3><p>We calculate the count the contract actually supports and model it forward: hiring plans, seasonal peaks against the count date, acquisitions and divestments, so you know the number at true up and at renewal before Workday does.</p></div></div>
-    <div class="step"><div><h3>Negotiate and govern</h3><p>We bring the evidence to the true up or renewal ahead of the anniversary: corrected counts, better weights, custom categories for locums, interns and seasonal staff, exclusions, and caps. Then automated signals watch worker data monthly so the count never drifts again.</p></div></div>
+    <div class="step"><div><h3>Decode the proposal and order form</h3><p>We extract the FSE definition, every worker category and its weight, the hours threshold for part time, the count date, true up and true down terms, the uplift cap, and which modules are priced on full FSE versus actual users of that service.</p></div></div>
+    <div class="step"><div><h3>Extract your HR data</h3><p>We pull every worker from your current HR system with worker type, employment and contract type, scheduled hours, FTE percentage, status and hire or termination dates. Read only, from standard reports.</p></div></div>
+    <div class="step"><div><h3>Reconcile and reclassify</h3><p>Each record is mapped to a Workday contract category. We flag part time staff recorded as full time, contractors held as employees, workers with additional jobs counted twice, duplicate rehire records, and inactive or test records still in scope.</p></div></div>
+    <div class="step"><div><h3>Model the right count</h3><p>We calculate the count the deal should be sized on and model it forward: hiring plans, seasonal peaks against the count date, acquisitions and divestments, so the commitment fits the business for the whole term.</p></div></div>
+    <div class="step"><div><h3>Negotiate, then set up right</h3><p>We take the evidence into the negotiation before signature: a right sized count, better weights, custom categories for locums, interns and seasonal staff, exclusions, true down rights and an uplift cap. Then we check the new tenant is configured to match, so the count stays right after go live.</p></div></div>
   </div>
 </section>
 
@@ -228,7 +228,7 @@ td.mono{font-family:var(--sans);font-variant-numeric:tabular-nums;color:var(--fg
 <section>
   <div class="eyebrow">Try it on your own numbers</div>
   <h2>Headcount versus FSE: what is the gap?</h2>
-  <p class="sub" style="margin-bottom:20px">Enter your worker population and the weights from your order form. The calculator compares paying on raw headcount with paying on the weighted count your contract supports.</p>
+  <p class="sub" style="margin-bottom:20px">Enter your worker population and the weights you expect in the order form. The calculator compares sizing the deal on raw headcount with sizing it on the weighted count the contract should support.</p>
   <div class="calc">
     <div class="card">
       <div class="grp">Workforce</div>
@@ -240,36 +240,36 @@ td.mono{font-family:var(--sans);font-variant-numeric:tabular-nums;color:var(--fg
       <div class="field"><label for="ptw">Part time weight (%)</label><input id="ptw" type="number" min="0" max="100" value="50"></div>
       <div class="field"><label for="cww">Contingent weight (%)</label><input id="cww" type="number" min="0" max="100" value="25"></div>
       <div class="field"><label for="rate">Price per FSE per year (USD)</label><input id="rate" type="number" min="0" value="300"></div>
-      <div class="field"><label for="yrs">Remaining term (years)</label><input id="yrs" type="number" min="1" max="10" value="5"></div>
+      <div class="field"><label for="yrs">Contract term (years)</label><input id="yrs" type="number" min="1" max="10" value="5"></div>
       <div class="field" style="margin-bottom:0"><label for="up">Annual uplift (%)</label><input id="up" type="number" min="0" max="20" value="5"></div>
     </div>
     <div class="card res">
       <div class="row"><span>Counted as headcount</span><span id="hc">0</span></div>
       <div class="bar r"><i id="bhc" style="width:100%"></i></div>
-      <div class="row"><span>Effective FSE per contract</span><span id="fse" style="color:var(--green)">0</span></div>
+      <div class="row"><span>Right sized FSE</span><span id="fse" style="color:var(--green)">0</span></div>
       <div class="bar"><i id="bfse" style="width:70%"></i></div>
       <div class="row"><span>Overcounted units</span><span id="gap">0</span></div>
       <div class="row"><span>Overspend in year one</span><span id="y1">$0</span></div>
-      <div class="big"><div class="n" id="tot">$0</div><div class="l" id="totl">overspend across the remaining term</div></div>
+      <div class="big"><div class="n" id="tot">$0</div><div class="l" id="totl">overspend across the contract term</div></div>
     </div>
   </div>
 </section>
 
 <!-- CHECKLIST -->
 <section>
-  <div class="eyebrow">Before your next true up</div>
-  <h2>Ten questions to ask about your Workday count</h2>
+  <div class="eyebrow">Before you sign</div>
+  <h2>Ten questions to ask before signing a Workday deal</h2>
   <ul class="check" style="margin-top:18px">
-    <li><b>Is the metric FSE or plain headcount?</b> If it is headcount, the lever is the renewal, not the true up.</li>
-    <li><b>What weight do part time workers carry,</b> and is part time defined by Time Type or by weekly hours?</li>
-    <li><b>Does Time Type agree with scheduled hours</b> for every position in the tenant?</li>
-    <li><b>Are contractors set up as Contingent Workers,</b> or as fixed term employees?</li>
+    <li><b>Is the deal priced on FSE or plain headcount?</b> If it is headcount, push for FSE weights before you sign.</li>
+    <li><b>What weight will part time workers carry,</b> and is part time defined by Time Type or by weekly hours?</li>
+    <li><b>Was the proposal sized from a raw HR export,</b> or from the categories in the contract?</li>
+    <li><b>Are contractors counted as Contingent Workers,</b> or as fixed term employees?</li>
     <li><b>Is there a custom category</b> for locums, interns, seasonal or field staff?</li>
-    <li><b>On which date is the count taken,</b> and does it fall in your seasonal peak?</li>
-    <li><b>Are terminations processed</b> before the count date, and are test and pre hire records excluded?</li>
+    <li><b>On which date will the count be taken,</b> and does it fall in your seasonal peak?</li>
+    <li><b>Are leavers, pre hires and test records</b> excluded from the count?</li>
     <li><b>Do workers with additional jobs</b> or rehire records count once or twice?</li>
     <li><b>Which add ons are priced on full FSE</b> when only a subset of workers use them?</li>
-    <li><b>Can the count ever come down,</b> and is the annual uplift capped?</li>
+    <li><b>Can the count come down later,</b> and is the annual uplift capped?</li>
   </ul>
 </section>
 
@@ -284,7 +284,7 @@ td.mono{font-family:var(--sans);font-variant-numeric:tabular-nums;color:var(--fg
     <circle cx="26" cy="12" r="4" fill="#10b981" opacity=".8"/><circle cx="58" cy="9" r="3" fill="#10b981" opacity=".6"/><circle cx="44" cy="5" r="2.5" fill="#06b6d4" opacity=".7"/>
   </svg>
   <div class="quote">Only once you understand how you are counted <span>can you start saving.</span></div>
-  <a class="btn" href="https://bookings.cloud.microsoft/book/Licentic1@licentic.com/" target="_blank" rel="noopener noreferrer">Recalculate My Workday Count <span class="arr" aria-hidden="true">&rarr;</span></a>
+  <a class="btn" href="https://bookings.cloud.microsoft/book/Licentic1@licentic.com/" target="_blank" rel="noopener noreferrer">Right Size My Workday Deal <span class="arr" aria-hidden="true">&rarr;</span></a>
 </div>
 
 <p class="fine">This case study is an illustrative composite based on common Workday contract structures. Figures, rates and weights are modeled for illustration only; FSE categories and weights vary by contract, so always refer to your own order form. Workday is a trademark of Workday, Inc. Licentic is independent and not affiliated with Workday.</p>
@@ -308,7 +308,7 @@ td.mono{font-family:var(--sans);font-variant-numeric:tabular-nums;color:var(--fg
     document.getElementById("gap").textContent=nf.format(gap);
     document.getElementById("y1").textContent=money(y1);
     document.getElementById("tot").textContent=money(tot);
-    document.getElementById("totl").textContent="overspend across a "+yrs+" year term if billed on headcount";
+    document.getElementById("totl").textContent="overspend across a "+yrs+" year term if sized on headcount";
     document.getElementById("bfse").style.width=(hc?Math.min(100,fse/hc*100):0)+"%";
   }
   calc();
